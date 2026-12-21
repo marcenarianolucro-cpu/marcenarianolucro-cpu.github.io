@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Electricista Rentable — Presupuestos con el precio correcto, sin cálculos a ojo</title>
+<meta name="description" content="Planilla Excel para electricistas autónomos en España: material, mano de obra, desplazamiento, margen e IVA 21% por separado. €14,90 pago único. Garantía de 15 días.">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1717399663067322');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1717399663067322&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eceee9; --ink:#161a17; --muted:#5a625c; --line:#d8dcd4;
+  --volt:#e8b400; --volt-ink:#1a1600; --volt-soft:#fdf3c4; --navy:#101820; --navy2:#182635; --ok:#1a7a4a; --ok-bg:#e3f2e8;
+  --danger:#b42318; --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1210; --surface:#171c19; --surface2:#1f2621; --ink:#eef1ed; --muted:#a7b0a8; --line:#2c352e; --volt-soft:#2e2a10; --ok-bg:#153324; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+.mono{font-family:"IBM Plex Mono",monospace}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--volt);color:var(--volt-ink);font-family:"Archivo",sans-serif;font-weight:800;font-size:17px;text-decoration:none;padding:16px 26px;border-radius:12px;border:2px solid #111;box-shadow:4px 4px 0 #111;transition:transform .15s, box-shadow .15s;min-height:52px;text-align:center}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #111}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
+.btn.small{padding:12px 18px;font-size:15px;min-height:48px}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
+/* HERO */
+.hero{background:var(--navy);color:#f2f4f1;overflow:hidden}
+.hero .wrap{padding:44px 20px 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#1e2f42;border:1px solid #33475e;color:#ffd83d;font-weight:700;font-size:13.5px;padding:7px 12px;border-radius:999px}
+.hero h1{font-size:clamp(34px,5.2vw,56px);font-weight:900;color:#fff;margin:18px 0 16px}
+.hero h1 mark{background:var(--volt);color:#111;padding:0 8px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.lead{font-size:19px;color:#c9d3dc;margin:0 0 22px;max-width:34em}
+.hero p.lead strong{color:#fff}
+.price-line{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;margin:0 0 20px}
+.price-line .now{font-family:"IBM Plex Mono",monospace;font-size:42px;font-weight:700;color:#ffd83d;line-height:1}
+.price-line .once{color:#9fb0bf;font-size:15px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;color:#c9d3dc;font-size:14.5px;margin:16px 0 28px}
+.trust span::before{content:"✓ ";color:#3dd68c;font-weight:800}
+/* sheet mock */
+.sheet{background:#fff;color:#111;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);font-size:14px}
+.sheet-head{background:#217346;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}
+.sheet-head .dots{opacity:.8;letter-spacing:2px}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet th,.sheet td{padding:8px 12px;border-bottom:1px solid #e3e6e1;text-align:left}
+.sheet th{background:#eef3ee;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#445}
+.sheet td.num,.sheet th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:13.5px}
+.sheet tr.total td{background:var(--volt-soft);font-weight:800;border-top:2px solid #111}
+.sheet tr.iva td{color:#555}
+.sheet-caption{background:#0b0f14;color:#8fa0b1;font-size:13px;padding:10px 14px;text-align:center}
+/* sections */
+section{padding:56px 0}
+section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;margin-bottom:12px}
+.sub{color:var(--muted);font-size:18px;max-width:44em;margin:0 0 30px}
+.pain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pain li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px 48px;position:relative;font-size:16.5px}
+.alt .pain li{background:var(--bg)}
+.pain li::before{content:"✕";position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:#fde8e5;color:var(--danger);display:grid;place-items:center;font-weight:900;font-size:13px}
+.pain li strong{display:block}
+.callout{margin-top:22px;background:var(--navy);color:#e8edf1;border-radius:var(--radius);padding:22px}
+.callout strong{color:#ffd83d}
+/* tabs list */
+.tabs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tab-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tab-card .n{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;color:#8a6d00;background:var(--volt-soft);display:inline-block;padding:3px 8px;border-radius:6px;margin-bottom:10px}
+@media(prefers-color-scheme:dark){.tab-card .n{color:#ffd83d}}
+.tab-card h3{font-size:17px;margin-bottom:6px}
+.tab-card p{margin:0;color:var(--muted);font-size:15px}
+/* example */
+.example{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.invoice{background:var(--surface);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.invoice-head{padding:16px 18px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.invoice table{width:100%;border-collapse:collapse;font-size:15.5px}
+.invoice td{padding:10px 18px;border-bottom:1px solid var(--line)}
+.invoice td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.invoice tr.grand td{background:var(--volt);color:#111;font-weight:800;font-size:19px;border-bottom:none}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{padding-left:32px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;font-weight:900;font-size:13px}
+/* calculator */
+.calc{background:var(--navy);color:#eef2f5;border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.calc h3{color:#fff;font-size:22px;margin-bottom:6px}
+.calc p{color:#aebbc7;margin:0 0 16px;font-size:15.5px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13.5px;font-weight:700;color:#c9d3dc;margin-bottom:6px}
+.field input{width:100%;padding:12px;border-radius:10px;border:1px solid #33475e;background:#0b1420;color:#fff;font-family:"IBM Plex Mono",monospace;font-size:17px;min-height:48px}
+.calc-out{background:#0b1420;border:1px solid #33475e;border-radius:12px;padding:18px;align-self:start}
+.calc-out .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #223145;font-family:"IBM Plex Mono",monospace;font-size:15px}
+.calc-out .row:last-child{border:none;font-size:20px;color:#ffd83d;font-weight:700}
+/* stack */
+.stack{border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--surface)}
+.stack table{width:100%;border-collapse:collapse}
+.stack td{padding:14px 18px;border-bottom:1px solid var(--line);font-size:16px}
+.stack td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:700;white-space:nowrap}
+.stack tr.total td{background:var(--surface2);font-weight:800}
+.stack tr.total td:last-child{text-decoration:line-through;color:var(--danger)}
+.price-box{text-align:center;padding:34px 20px;background:var(--navy);color:#fff;border-radius:18px;margin-top:26px}
+.price-box .big{font-family:"IBM Plex Mono",monospace;font-size:56px;font-weight:700;color:#ffd83d;line-height:1}
+.price-box p{color:#c9d3dc;margin:10px 0 20px}
+/* guarantee + faq */
+.guarantee{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--ok-bg);border:1px solid var(--ok);border-radius:16px;padding:24px}
+.seal{width:92px;height:92px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;text-align:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:13px;line-height:1.15;padding:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details summary{cursor:pointer;padding:16px 18px;font-weight:700;font-family:"Archivo",sans-serif;font-size:16.5px;min-height:52px;display:flex;align-items:center}
+details .a{padding:0 18px 16px;color:var(--muted)}
+footer{padding:34px 0 110px;color:var(--muted);font-size:14px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--navy);color:#fff;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;align-items:center;gap:12px;box-shadow:0 -6px 24px rgba(0,0,0,.3)}
+.sticky .p{font-family:"IBM Plex Mono",monospace;font-weight:700;color:#ffd83d;font-size:20px;white-space:nowrap}
+.sticky .p small{display:block;font-family:"Source Sans 3",sans-serif;color:#aebbc7;font-size:12px;font-weight:400}
+.sticky .btn{flex:1;box-shadow:none;border-color:transparent}
+@media(max-width:820px){
+  .hero-grid,.example,.calc{grid-template-columns:1fr}
+  .pain,.tabs-grid{grid-template-columns:1fr}
+  .guarantee{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .sticky{display:flex}
+  section{padding:42px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">⚡ PARA ELECTRICISTAS AUTÓNOMOS EN ESPAÑA</span>
+        <h1>Deja de presupuestar <mark>a ojo</mark>. Cobra el precio correcto en cada trabajo.</h1>
+        <p class="lead">La planilla <strong>Electricista Rentable</strong> suma por ti el material, la mano de obra, el desplazamiento y tu margen — con el <strong>IVA del 21&nbsp;% siempre por separado</strong>. Rellenas los datos del trabajo y el presupuesto sale hecho, sin calculadora y sin regalar horas.</p>
+        <div class="price-line"><span class="now">€14,90</span><span class="once">pago único · sin suscripción<br>acceso inmediato en Hotmart</span></div>
+        <a class="btn" href="https://pay.hotmart.com/A109089941O" target="_blank" rel="noopener">Quiero la planilla ahora →</a>
+        <div class="trust"><span>Garantía de 15 días</span><span>Excel, sin instalar nada</span><span>Ejemplos ya rellenados</span></div>
+      </div>
+      <div>
+        <div class="sheet" aria-label="Vista previa de la hoja Presupuesto">
+          <div class="sheet-head"><span>Electricista Rentable — Presupuesto</span><span class="dots">— □ ✕</span></div>
+          <table>
+            <tr><th>Concepto</th><th class="num">Importe</th></tr>
+            <tr><td>Materiales (sin IVA)</td><td class="num">€ —</td></tr>
+            <tr><td>Mano de obra por horas</td><td class="num">€ —</td></tr>
+            <tr><td>Desplazamiento</td><td class="num">€ —</td></tr>
+            <tr><td>Tu margen</td><td class="num">€ —</td></tr>
+            <tr class="iva"><td>Base imponible</td><td class="num">€566,00</td></tr>
+            <tr class="iva"><td>IVA 21&nbsp;% (por separado)</td><td class="num">€118,86</td></tr>
+            <tr class="total"><td>TOTAL AL CLIENTE</td><td class="num">€684,86</td></tr>
+          </table>
+        </div>
+        <div class="sheet-caption">Ejemplo real incluido en la planilla: cambio de cuadro eléctrico → <strong style="color:#ffd83d">€684,86 con IVA</strong></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>¿Te suena alguno de estos errores?</h2>
+    <p class="sub">La guía rápida incluida recoge los 5 errores de precificación más comunes. Estos son esos errores — y el problema que viene detrás cuando no llevas control.</p>
+    <ul class="pain">
+      <li><strong>Presupuestas “a ojo” en el coche</strong>Das un precio redondo para no perder el trabajo… y luego el material sale más caro de lo que pensabas.</li>
+      <li><strong>Olvidas el desplazamiento</strong>Dos viajes a la obra, gasolina y tiempo que nadie te paga porque nunca entraron en el presupuesto.</li>
+      <li><strong>Mezclas el IVA con tu dinero</strong>Cobras con IVA incluido, lo tratas como ingreso y al trimestre llega el palo.</li>
+      <li><strong>No cuentas tus costes fijos</strong>Autónomos, furgoneta, herramientas y seguro salen de tu bolsillo, pero no de tus precios.</li>
+      <li><strong>Cada presupuesto, un formato distinto</strong>Notas en el móvil, papeles sueltos y ningún control de qué presupuestos se aceptaron.</li>
+      <li><strong>Trabajas mucho y no sabes si ganas</strong>Sin diario de trabajos ni flujo de caja, el mes se va y no sabes dónde está el dinero.</li>
+    </ul>
+    <div class="callout"><strong>La solución no es trabajar más horas.</strong> Es poner número a cada parte del trabajo antes de dar el precio. Eso es exactamente lo que hace la planilla: organización y precio correcto, en cada presupuesto.</div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Las 9 hojas de la planilla</h2>
+    <p class="sub">Un solo archivo Excel. Cada hoja hace una parte del trabajo que hoy haces de cabeza.</p>
+    <div class="tabs-grid">
+      <div class="tab-card"><span class="n">01 · INICIO</span><h3>Inicio</h3><p>Punto de partida: tus datos, tu tarifa por hora y el acceso a cada hoja.</p></div>
+      <div class="tab-card"><span class="n">02 · DEPRECIACIÓN</span><h3>Depreciación</h3><p>Cuánto se desgastan tus herramientas y la furgoneta en cada trabajo.</p></div>
+      <div class="tab-card"><span class="n">03 · COSTE FIJO</span><h3>Coste Fijo</h3><p>Autónomos, seguros y gastos mensuales convertidos en coste por hora real.</p></div>
+      <div class="tab-card"><span class="n">04 · MATERIALES</span><h3>Base de Materiales</h3><p>31 artículos con precios de referencia de distribuidor, sin IVA, listos para usar y editar.</p></div>
+      <div class="tab-card"><span class="n">05 · PRESUPUESTO</span><h3>Presupuesto</h3><p>El corazón del sistema: material + mano de obra + desplazamiento + margen, con el IVA del 21&nbsp;% por separado.</p></div>
+      <div class="tab-card"><span class="n">06 · PROPUESTA</span><h3>Propuesta</h3><p>La versión limpia y profesional que entregas al cliente.</p></div>
+      <div class="tab-card"><span class="n">07 · CONTROL</span><h3>Control de Presupuestos</h3><p>Qué presupuestos enviaste, cuáles se aceptaron y cuáles siguen pendientes.</p></div>
+      <div class="tab-card"><span class="n">08 · DIARIO</span><h3>Diario de Trabajos</h3><p>Registro diario de trabajos hechos, horas y cobros.</p></div>
+      <div class="tab-card"><span class="n">09 · CAJA</span><h3>Flujo de Caja</h3><p>Entradas y salidas del mes, para ver tu dinero de un vistazo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Un ejemplo real, con números</h2>
+    <p class="sub">Así sale un cambio de cuadro eléctrico calculado con la planilla. Sin redondeos “a ojo”: cada euro tiene su sitio.</p>
+    <div class="example">
+      <div class="invoice">
+        <div class="invoice-head"><strong>Cambio de cuadro eléctrico</strong><span class="mono" style="color:var(--muted);font-size:13px">EJEMPLO INCLUIDO</span></div>
+        <table>
+          <tr><td>Materiales + mano de obra + desplazamiento + margen</td><td>€566,00</td></tr>
+          <tr><td>IVA 21&nbsp;% — calculado por separado</td><td>€118,86</td></tr>
+          <tr class="grand"><td>TOTAL</td><td>€684,86</td></tr>
+        </table>
+      </div>
+      <div>
+        <ul class="checks">
+          <li><strong>El IVA nunca se mezcla:</strong> ves la base y el impuesto en líneas separadas, como debe ir en tu factura.</li>
+          <li><strong>Precios sin IVA de origen:</strong> la base de materiales usa precios de distribuidor sin IVA, para que el cálculo sea limpio.</li>
+          <li><strong>Más ejemplos rellenados:</strong> punto de luz, base de enchufe y diagnóstico, para que copies el método en tus trabajos.</li>
+          <li><strong>Tu margen, visible:</strong> decides el margen antes de enviar el precio — no después de cobrar.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="height:28px"></div>
+    <div class="calc">
+      <div>
+        <h3>Pruébalo: así de simple es el cálculo</h3>
+        <p>Escribe un trabajo típico y mira cómo la planilla separa base, IVA y total. La hoja de Presupuesto hace esto mismo con material, desplazamiento y margen incluidos.</p>
+        <div class="field"><label for="c-mat">Materiales sin IVA (€)</label><input id="c-mat" type="number" min="0" step="0.01" value="180"></div>
+        <div class="field"><label for="c-horas">Horas de trabajo</label><input id="c-horas" type="number" min="0" step="0.5" value="4"></div>
+        <div class="field"><label for="c-tarifa">Tu tarifa por hora (€)</label><input id="c-tarifa" type="number" min="0" step="1" value="30"></div>
+        <div class="field"><label for="c-desp">Desplazamiento (€)</label><input id="c-desp" type="number" min="0" step="1" value="25"></div>
+      </div>
+      <div class="calc-out">
+        <div class="row"><span>Base sin IVA</span><span id="o-base">€325,00</span></div>
+        <div class="row"><span>IVA 21&nbsp;%</span><span id="o-iva">€68,25</span></div>
+        <div class="row"><span>TOTAL</span><span id="o-total">€393,25</span></div>
+        <p style="color:#8fa0b1;font-size:13.5px;margin:12px 0 0">Mini-calculadora de demostración. En la planilla añades además tu margen y tus costes fijos y de depreciación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Todo lo que recibes</h2>
+    <p class="sub">Entrega inmediata en el área de miembros de Hotmart, tras la compra.</p>
+    <div class="stack">
+      <table>
+        <tr><td><strong>Planilla Electricista Rentable (Excel)</strong> — 9 hojas: presupuesto, propuesta, control, diario y flujo de caja</td><td>€79,00</td></tr>
+        <tr><td><strong>Base de materiales</strong> — 31 artículos con precios de referencia sin IVA, editable</td><td>€19,00</td></tr>
+        <tr><td><strong>Ejemplos resueltos</strong> — cuadro eléctrico, punto de luz, base de enchufe y diagnóstico</td><td>€19,00</td></tr>
+        <tr><td><strong>Guía rápida en PDF</strong> — Los 5 errores de precificación del electricista (y cómo evitarlos)</td><td>€15,00</td></tr>
+        <tr class="total"><td>Valor total por separado</td><td>€132,00</td></tr>
+      </table>
+    </div>
+    <div class="price-box">
+      <div style="font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.02em">HOY, PAGO ÚNICO</div>
+      <div class="big">€14,90</div>
+      <p>Sin suscripción. Descargas la planilla, la copias con tus precios y la usas en todos tus presupuestos.</p>
+      <a class="btn" href="https://pay.hotmart.com/A109089941O" target="_blank" rel="noopener">Comprar ahora en Hotmart →</a>
+      <p style="font-size:13.5px;margin-bottom:0">Pago seguro a través de Hotmart · Acceso inmediato · Garantía de 15 días</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Garantía de 15 días, sin letra pequeña</h2>
+    <div style="height:18px"></div>
+    <div class="guarantee">
+      <div class="seal">15<br>DÍAS<br>DE GARANTÍA</div>
+      <div>
+        <h3 style="font-size:21px;margin-bottom:8px">Si no te sirve, te devuelven el dinero.</h3>
+        <p style="margin:0;color:var(--muted)">Tienes <strong style="color:var(--ink)">15 días</strong> desde la compra para probar la planilla con tus trabajos reales. Si no te ayuda a presupuestar mejor, pides el reembolso en Hotmart y listo. El riesgo lo asumo yo, no tú.</p>
+      </div>
+    </div>
+
+    <div style="height:44px"></div>
+    <h2>Preguntas frecuentes</h2>
+    <div style="height:16px"></div>
+    <details><summary>¿Necesito saber Excel para usarla?</summary><div class="a">No. Solo escribes en las casillas indicadas: material, horas, desplazamiento y margen. Las fórmulas ya están hechas y los ejemplos incluidos te muestran el camino.</div></details>
+    <details><summary>¿Sirve para España? ¿El IVA está bien calculado?</summary><div class="a">Sí, está hecha para España: trabaja con el IVA general del 21&nbsp;% y lo calcula siempre por separado de la base, igual que en tus facturas. Los precios de la base de materiales son referencias de distribuidor sin IVA y puedes editarlos por los de tu proveedor.</div></details>
+    <details><summary>¿Qué recibo exactamente al comprar?</summary><div class="a">Acceso al área de miembros de Hotmart con dos archivos: la planilla Excel de 9 hojas y la guía rápida en PDF con los 5 errores de precificación. La descarga es inmediata tras confirmarse el pago.</div></details>
+    <details><summary>¿Es un pago único o una suscripción?</summary><div class="a">Pago único de €14,90. Sin cuotas mensuales. La planilla es tuya para usarla en todos tus presupuestos.</div></details>
+    <details><summary>¿Puedo cambiar los precios de materiales y mi tarifa?</summary><div class="a">Sí, es lo primero que harás: la base de 31 artículos y tu tarifa por hora son editables, para que cada presupuesto refleje tus costes reales.</div></details>
+    <details><summary>¿Funciona en el móvil?</summary><div class="a">La planilla es un archivo Excel: puedes abrirla en el ordenador o en el móvil con Excel, Google Sheets o LibreOffice. Para presupuestar con calma, lo más cómodo es el ordenador.</div></details>
+    <details><summary>¿Y si ya uso otro programa de presupuestos?</summary><div class="a">Sin problema: muchos la usan como calculadora rápida de precio antes de pasar el presupuesto a su programa habitual, y para el control de presupuestos, el diario y el flujo de caja.</div></details>
+    <details><summary>¿Cómo funciona la garantía de 15 días?</summary><div class="a">Si en los primeros 15 días ves que no es para ti, solicitas el reembolso directamente en Hotmart, sin explicaciones. Te devuelven los €14,90 íntegros.</div></details>
+
+    <div style="text-align:center;margin-top:36px">
+      <a class="btn" href="https://pay.hotmart.com/A109089941O" target="_blank" rel="noopener">Sí, quiero presupuestar con el precio correcto →</a>
+      <p style="color:var(--muted);font-size:14px;margin-top:12px">€14,90 · Pago único · Garantía de 15 días</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--ink)">Electricista Rentable</strong> — Sistema de presupuestos y precificación para electricistas autónomos y pequeñas empresas en España.</p>
+    <p>Esta página no promete ingresos ni resultados económicos: ofrece una herramienta de organización y cálculo para que cada profesional ponga sus propios precios con criterio. Los ejemplos numéricos corresponden a trabajos tipo incluidos en la planilla; tus importes dependerán de tus costes, tarifas y materiales.</p>
+    <p>La compra y la entrega se realizan a través de Hotmart. Precio: €14,90, pago único. Garantía de reembolso de 15 días según las condiciones de la plataforma.</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <div class="p">€14,90<small>pago único · garantía 15 días</small></div>
+  <a class="btn small" href="https://pay.hotmart.com/A109089941O" target="_blank" rel="noopener">Comprar →</a>
+</div>
+
+<script>
+(function(){
+  var fmt=function(n){return '€'+n.toFixed(2).replace('.',',');};
+  var ids=['c-mat','c-horas','c-tarifa','c-desp'];
+  function calc(){
+    var mat=parseFloat(document.getElementById('c-mat').value)||0;
+    var h=parseFloat(document.getElementById('c-horas').value)||0;
+    var t=parseFloat(document.getElementById('c-tarifa').value)||0;
+    var d=parseFloat(document.getElementById('c-desp').value)||0;
+    var base=mat+(h*t)+d, iva=base*0.21;
+    document.getElementById('o-base').textContent=fmt(base);
+    document.getElementById('o-iva').textContent=fmt(iva);
+    document.getElementById('o-total').textContent=fmt(base+iva);
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  calc();
+  /* Meta Pixel: InitiateCheckout al hacer clic en cualquier botón de compra (checkout de Hotmart) */
+  var ctas=document.querySelectorAll('a[href*="pay.hotmart.com/A109089941O"]');
+  ctas.forEach(function(a){
+    a.addEventListener('click',function(){
+      if(typeof fbq==='function'){
+        fbq('track','InitiateCheckout',{value:14.90,currency:'EUR',content_name:'Electricista Rentable — Kit',content_ids:['9350704'],content_type:'product',num_items:1});
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
