@@ -1,0 +1,51 @@
+﻿AMOSTRA GRATUITA — Kit Marcenaria Lucrativa (Portugal)
+Exemplo real preenchido: Roupeiro 2 portas de correr — 2,40 × 2,20 m
+Separador «Preço de Venda» do kit, com os valores que a folha calcula. Amostra de 1 dos 10 separadores.
+
+1. Material e custos diretos
+Item;Quantidade;Valor unitário (€);Total (€);Observação
+Placas (melamina/MDF 19 mm);3;95,00;285,00;Placas de 2800 × 2070 mm, conforme o plano de corte.
+Orla;1;45,00;45,00;Rolo de orla + 10% de desperdício
+Ferragens;1;380,00;380,00;Sistema das portas de correr, corrediças, varão e puxadores.
+Parafusos, cola, consumíveis;1;60,00;60,00;
+Transporte e deslocações;1;80,00;80,00;
+Total de material e custos diretos;;;850,00;
+
+2. Dias de marcenaria
+Dias de produção;;;3;
+Dias de montagem / instalação;;;1;
+Total de dias;;;4;
+Custo da marcenaria por dia (€);;;549,98;Vem do separador Custo Fixo.
+Custo de marcenaria deste serviço (€);;;2199,92;
+
+3. CUSTO TOTAL (material + marcenaria) (€);;;3049,92;
+
+4. Percentagens sobre o preço de venda
+Imposto;;;6%;
+Comissão (arquiteto / vendedor);;;0%;
+Cartão / pagamento em prestações;;;4%;
+Margem para negociar desconto;;;0%;
+Lucro desejado;;;15%;
+Soma das percentagens;;;25%;
+Divisor (1 − soma);;;0,75;
+
+5. Preço de venda
+Preço calculado (custo ÷ divisor) (€);;;4066,57;
+PREÇO DE VENDA SUGERIDO (€);;;4070,00;
+
+6. Conferência: para onde vai cada euro
+Preço de venda (€);;;4070,00;
+Custo total (€);;;3049,92;
+LUCRO (€);;;613,08;15% do preço
+
+7. Comparação com os métodos errados
+Método;;Preço (€);Resultado (€)
+Material × 2;;1700,00;-1519,92 (prejuízo)
+Custo + soma das % por cima;;3812,41;381,24 (lucro de apenas 10%)
+Custo ÷ divisor (método certo);;4070,00;613,08 (lucro de 15%)
+
+8. Simulador de desconto (cliente pede 10%)
+Preço com desconto (€);;;3663,00;
+Lucro com esse desconto (€);;;246,78;Perde 60% do lucro
+
+Nota: na folha completa, os valores que escreve (células amarelas) recalculam tudo isto automaticamente. Os restantes separadores — Início, Custo Fixo, Depreciação, Proposta, Controlo de Orçamentos, Diário de Produção, Chapas — Aproveitamento, Chapas — Sobras e Fluxo de Caixa — fazem parte do kit: https://marcenarianolucro-cpu.github.io/kit-portugal/
